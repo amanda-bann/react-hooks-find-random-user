@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/react-hooks-find-random-user/static/css/main.791a6120.css",
+    "main.js": "/react-hooks-find-random-user/static/js/main.07c27303.js",
+    "index.html": "/react-hooks-find-random-user/index.html",
+    "main.791a6120.css.map": "/react-hooks-find-random-user/static/css/main.791a6120.css.map",
+    "main.07c27303.js.map": "/react-hooks-find-random-user/static/js/main.07c27303.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.791a6120.css",
+    "static/js/main.07c27303.js"
+  ]
+}
