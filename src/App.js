@@ -5,25 +5,36 @@ import UserDetails from "./UserDetails";
 
 const App = () => {
   const [data, setData] = useState({});
-  const [status, setStatus] = useState("loading");
+  const [status, setStatus] = useState("loading"); // loading, success, error
 
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const request = await fetch("https://randomuser.me/api/");
-        const { results } = await request.json();
+  const fetchData = async () => {
+    try {
+      setStatus("loading");
+      const request = await fetch("https://randomuser.me/api/");
+      const { results } = await request.json();
+
+      if (request.status === 200) {
         setData(results[0]);
-      } catch(e){
-          console.log(e);
+        setStatus("success");
       }
+    } catch(e){
+      console.log(e);
+      setStatus("error");
     }
+  };
+  
+  useEffect(() => {
     fetchData();
-  }, [])
+  }, []);
 
   return (
     <div className="App">
-      {console.log(data)}
-      <UserDetails />
+    {/* {console.log(data)} */}
+      {status === "success" && <UserDetails data={data} fetchData={fetchData}/>}
+      {status === "loading" && <Loader />}
+      {status === "error" && (
+        <p>Oops! Error fetching data - please try again in a moment.</p>
+      )}
     </div>
   );
 };
