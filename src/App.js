@@ -11,8 +11,8 @@ const App = () => {
     const fetchData = async () => {
       try {
         const request = await fetch("https://randomuser.me/api/");
-        const response = await request.json();
-        console.log(response);
+        const { results } = await request.json();
+        setData(results[0]);
       } catch(e){
           console.log(e);
       }
@@ -22,6 +22,7 @@ const App = () => {
 
   return (
     <div className="App">
+      {console.log(data)}
       <UserDetails />
     </div>
   );
